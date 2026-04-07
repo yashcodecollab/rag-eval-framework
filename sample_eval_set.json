@@ -1,0 +1,147 @@
+{
+  "description": "Synthetic eval dataset for a fictional ML platform documentation. All data is fabricated for demonstration purposes.",
+  "documents": [
+    {
+      "doc_id": "doc_1",
+      "title": "Model Training Configuration",
+      "chunks": [
+        {
+          "chunk_id": "doc_1_chunk_1",
+          "text": "NovaTrain supports distributed training across up to 64 GPUs using data parallelism. The default configuration uses a batch size of 256 samples per GPU, which can be increased to a maximum of 2048 per GPU for large-scale training runs.",
+          "metadata": {"section": "training_config"}
+        },
+        {
+          "chunk_id": "doc_1_chunk_2",
+          "text": "Learning rate scheduling supports three modes: cosine annealing, linear warmup with decay, and constant. For most fine-tuning tasks, cosine annealing with a peak learning rate of 2e-5 and 10% warmup steps is recommended.",
+          "metadata": {"section": "training_config"}
+        },
+        {
+          "chunk_id": "doc_1_chunk_3",
+          "text": "Checkpointing frequency defaults to every 1000 steps. Each checkpoint requires approximately 2.5GB of storage for a 7B parameter model. Checkpoints older than 7 days are automatically pruned unless marked as persistent.",
+          "metadata": {"section": "training_config"}
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_2",
+      "title": "Inference API Reference",
+      "chunks": [
+        {
+          "chunk_id": "doc_2_chunk_1",
+          "text": "The inference API accepts requests at /v1/predict with a maximum payload size of 10MB. Requests exceeding this limit return a 413 status code. For batch inference, use the /v1/batch endpoint which supports up to 1000 items per request.",
+          "metadata": {"section": "api_reference"}
+        },
+        {
+          "chunk_id": "doc_2_chunk_2",
+          "text": "Rate limiting is enforced at 500 requests per minute per API key for synchronous endpoints. Burst capacity allows up to 50 requests per second for short periods. Rate-limited requests receive a 429 status code with a Retry-After header.",
+          "metadata": {"section": "api_reference"}
+        },
+        {
+          "chunk_id": "doc_2_chunk_3",
+          "text": "Response latency targets are P50 < 100ms and P99 < 500ms for standard models. Large models (>30B parameters) have relaxed targets of P50 < 300ms and P99 < 2000ms. Latency metrics are published to the /v1/metrics endpoint.",
+          "metadata": {"section": "api_reference"}
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_3",
+      "title": "Data Pipeline Architecture",
+      "chunks": [
+        {
+          "chunk_id": "doc_3_chunk_1",
+          "text": "The data ingestion pipeline processes files in CSV, Parquet, and JSON Lines formats. Maximum file size for single upload is 5GB. Files larger than 5GB must be split into parts and uploaded using the multipart upload API.",
+          "metadata": {"section": "data_pipeline"}
+        },
+        {
+          "chunk_id": "doc_3_chunk_2",
+          "text": "Data validation runs automatically on ingestion. Schema validation checks column types and required fields. Statistical validation checks for distribution drift compared to a reference dataset using the Kolmogorov-Smirnov test with a significance threshold of 0.05.",
+          "metadata": {"section": "data_pipeline"}
+        },
+        {
+          "chunk_id": "doc_3_chunk_3",
+          "text": "Feature transformation supports normalization, one-hot encoding, and custom Python UDFs. Transformations are versioned and reproducible. Each transformation creates a new dataset version rather than modifying in place.",
+          "metadata": {"section": "data_pipeline"}
+        }
+      ]
+    },
+    {
+      "doc_id": "doc_4",
+      "title": "Monitoring and Alerts",
+      "chunks": [
+        {
+          "chunk_id": "doc_4_chunk_1",
+          "text": "Model performance monitoring tracks accuracy, F1 score, and custom metrics in real-time. Alerts fire when any metric drops below its configured threshold for 5 consecutive evaluation windows. The default evaluation window is 15 minutes.",
+          "metadata": {"section": "monitoring"}
+        },
+        {
+          "chunk_id": "doc_4_chunk_2",
+          "text": "Data drift detection uses Population Stability Index (PSI) computed hourly against the training distribution. A PSI value above 0.2 triggers a warning alert, and above 0.25 triggers a critical alert recommending model retraining.",
+          "metadata": {"section": "monitoring"}
+        },
+        {
+          "chunk_id": "doc_4_chunk_3",
+          "text": "Infrastructure alerts cover GPU utilization, memory usage, and inference queue depth. GPU utilization below 40% for more than 30 minutes triggers a cost optimization alert suggesting instance right-sizing.",
+          "metadata": {"section": "monitoring"}
+        }
+      ]
+    }
+  ],
+  "test_cases": [
+    {
+      "id": "tc_001",
+      "question": "What is the maximum batch size for model training?",
+      "expected_chunk_ids": ["doc_1_chunk_1"],
+      "reference_answer": "The maximum batch size is 2048 samples per GPU for large-scale training runs.",
+      "metadata": {"category": "technical", "difficulty": "easy"}
+    },
+    {
+      "id": "tc_002",
+      "question": "What rate limits apply to the inference API?",
+      "expected_chunk_ids": ["doc_2_chunk_2"],
+      "reference_answer": "Rate limiting is enforced at 500 requests per minute per API key for synchronous endpoints, with burst capacity of up to 50 requests per second.",
+      "metadata": {"category": "technical", "difficulty": "easy"}
+    },
+    {
+      "id": "tc_003",
+      "question": "How does the platform detect data drift?",
+      "expected_chunk_ids": ["doc_4_chunk_2", "doc_3_chunk_2"],
+      "reference_answer": "Data drift is detected using Population Stability Index (PSI) computed hourly. PSI above 0.2 triggers a warning and above 0.25 triggers a critical alert. Additionally, statistical validation uses the Kolmogorov-Smirnov test during data ingestion.",
+      "metadata": {"category": "technical", "difficulty": "medium"}
+    },
+    {
+      "id": "tc_004",
+      "question": "What file formats does the data pipeline support and what are the size limits?",
+      "expected_chunk_ids": ["doc_3_chunk_1"],
+      "reference_answer": "The data pipeline supports CSV, Parquet, and JSON Lines formats. Maximum single file upload size is 5GB; larger files must use multipart upload.",
+      "metadata": {"category": "technical", "difficulty": "easy"}
+    },
+    {
+      "id": "tc_005",
+      "question": "How are model checkpoints managed and how much storage do they need?",
+      "expected_chunk_ids": ["doc_1_chunk_3"],
+      "reference_answer": "Checkpoints are saved every 1000 steps and require approximately 2.5GB per checkpoint for a 7B parameter model. Checkpoints older than 7 days are automatically pruned unless marked as persistent.",
+      "metadata": {"category": "technical", "difficulty": "medium"}
+    },
+    {
+      "id": "tc_006",
+      "question": "What are the latency targets for inference and how can I monitor them?",
+      "expected_chunk_ids": ["doc_2_chunk_3", "doc_4_chunk_1"],
+      "reference_answer": "Standard models target P50 < 100ms and P99 < 500ms. Large models (>30B params) target P50 < 300ms and P99 < 2000ms. Latency metrics are available at /v1/metrics, and performance is monitored in real-time with configurable alerts.",
+      "metadata": {"category": "technical", "difficulty": "hard"}
+    },
+    {
+      "id": "tc_007",
+      "question": "What learning rate schedule should I use for fine-tuning?",
+      "expected_chunk_ids": ["doc_1_chunk_2"],
+      "reference_answer": "For most fine-tuning tasks, cosine annealing with a peak learning rate of 2e-5 and 10% warmup steps is recommended.",
+      "metadata": {"category": "technical", "difficulty": "easy"}
+    },
+    {
+      "id": "tc_008",
+      "question": "When should I consider retraining my model based on monitoring alerts?",
+      "expected_chunk_ids": ["doc_4_chunk_1", "doc_4_chunk_2"],
+      "reference_answer": "Retraining should be considered when the PSI value exceeds 0.25 (critical data drift alert) or when model performance metrics drop below their configured thresholds for 5 consecutive evaluation windows.",
+      "metadata": {"category": "operational", "difficulty": "hard"}
+    }
+  ]
+}
