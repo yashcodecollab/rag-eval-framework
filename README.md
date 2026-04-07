@@ -142,6 +142,10 @@ class RAGPipeline:
         """Generate an answer given query and context."""
         ...
 ```
+---
+## Sample Output
+
+<img width="930" height="902" alt="image" src="https://github.com/user-attachments/assets/5787b642-d903-4f73-bd52-93568f3bdab7" />
 
 ---
 
